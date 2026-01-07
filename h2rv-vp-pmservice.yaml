@@ -1,0 +1,220 @@
+openapi: 3.0.3
+info:
+  title: pmservice API
+  description: |
+    API for pmservice services.
+  version: 1.0.0
+  contact:
+    name: Veera Brahmam
+    email: veera.brahmam.gonugunta@verizon.com  
+
+servers:  
+  - url: https://oa-dev2.ebiz.verizon.com/iop/v1/pmservice
+    description: Development server
+
+paths:
+  /healthcheck:
+    options:
+      summary: CORS preflight support
+      description: Handle CORS preflight requests for this endpoint.
+      tags:
+        - Health
+      responses:
+        '200':
+          description: CORS preflight successful          
+        '400':
+          description: Bad request - Invalid parameters          
+        '401':
+          description: Unauthorized - Missing or invalid API key          
+        '403':
+          description: Forbidden - Insufficient permissions          
+        '404':
+          description: Not Found - Resource not found          
+        '406':
+          description: Not Acceptable - Requested content type not supported          
+        '429':
+          description: Too Many Requests - Rate limit exceeded          
+        '500':
+          description: Internal server error          
+        default:
+          description: Unexpected error          
+    get:
+      summary: Health check
+      description: Returns API health status.
+      tags:
+        - Health
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthCheckResponse'
+              examples:
+                success:
+                  summary: Health check response
+                  value:
+                    status: "OK"
+            text/plain:
+              schema:
+                type: string
+                pattern: '^OK$'
+                maxLength: 10
+        '401':
+          description: Unauthorized - Invalid or missing API key
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  fault:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      faultstring:
+                        type: string
+                        pattern: '^[a-zA-Z0-9 .:_",{}-]+$'
+                        maxLength: 100
+                        example: "Failed to resolve API Key variable request.header.apikey"
+                      detail:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          errorcode:
+                            type: string
+                            pattern: '^[a-zA-Z0-9 .:_",{}-]+$'
+                            maxLength: 100
+                            example: "steps.oauth.v2.FailedToResolveAPIKey"
+                        required:
+                          - errorcode             
+                    required:
+                      - faultstring
+                      - detail           
+                required:
+                  - fault                        
+              examples:
+                missing_api_key:
+                  summary: Missing or invalid API key
+                  value:
+                    fault:
+                      faultstring: "Failed to resolve API Key variable request.header.apikey"
+                      detail:
+                        errorcode: "steps.oauth.v2.FailedToResolveAPIKey"
+        '403':
+          description: Forbidden - Valid API key but insufficient permissions
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  fault:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      faultstring:
+                        type: string
+                        pattern: '^[a-zA-Z0-9 .:_",{}-]+$'
+                        maxLength: 100
+                        example: "Failed to resolve API Key variable request.header.apikey"
+                      detail:
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          errorcode:
+                            type: string
+                            pattern: '^[a-zA-Z0-9 .:_",{}-]+$'
+                            maxLength: 100
+                            example: "steps.oauth.v2.FailedToResolveAPIKey"
+                        required:
+                          - errorcode             
+                    required:
+                      - faultstring
+                      - detail           
+                required:
+                  - fault                        
+              examples:
+                insufficient_permissions:
+                  summary: Insufficient permissions
+                  value:
+                    fault:
+                      faultstring: "Failed to resolve API Key variable request.header.apikey"
+                      detail:
+                        errorcode: "steps.oauth.v2.FailedToResolveAPIKey"
+        '404':
+          description: Not Found - Resource not found
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    pattern: '^Resource not found$'
+                    maxLength: 50
+                    example: "Resource not found"
+        '406':
+          description: Not Acceptable - Requested content type not supported
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    pattern: '^Requested content type not supported$'
+                    maxLength: 50
+                    example: "Requested content type not supported"
+        '429':
+          description: Too Many Requests - Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    pattern: '^Rate limit exceeded. Please try again later$'
+                    maxLength: 50
+                    example: "Rate limit exceeded. Please try again later"
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    pattern: '^An unexpected error occurred$'
+                    maxLength: 50
+                    example: "An unexpected error occurred"
+components:
+  schemas:
+    HealthCheckResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          pattern: '^OK$'
+          maxLength: 10
+          example: "OK"
+      required:
+        - status
+  
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: apikey
+      description: API key for authentication
+
+security:
+  - ApiKeyAuth: []
+
