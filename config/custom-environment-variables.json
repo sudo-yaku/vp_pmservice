@@ -1,0 +1,91 @@
+{
+    "odbConfig": {
+        "host": "VPDB_HOST",
+        "dbName": "VPDB_NAME",
+        "user": "VPDB_USER",
+        "password": "VPDB_PASSWORD",
+        "port": "VPDB_PORT",
+        "sid": "VPDB_SID"
+    },
+    "odbPSConfig": {
+        "host": "PSDB_HOST",
+        "port": "PSDB_PORT",
+        "dbName": "PSDB_SID",
+	"user":"PSDB_USER",
+	"password":"PSDB_PASSWORD",
+        "serviceName":"PSDB_SID"
+    },
+    "syncFuelData":"SYNCFUELDATAPOLLING",
+    "genRunUrl":"GEN_RUN_URL",
+    "vendorCompanyUpdate":"VENDORCOMPANYUPDATE",
+    "syncOSWStatusCron": "SYNCOSWSTATUSCRON",
+    "enableLockUnlock":"ENABLE_LOCK_UNLOCK",
+    "iopServiceUrl": "IOPSERVICEURL",
+    "iopProjectServiceUrl": "IOPPROJECTSERVICEURL",
+    "vpuserServiceUrl": "VPUSERSERVICEURL",
+    "vpdbusers":"VPDB_USERS",
+    "ivrServiceUrl": "IVRSERVICEURL",
+    "notifyServiceUrl": "PUSH_NOTIFICATION_URL",
+    "erpServiceUrl":"ERPSERVICEURL",
+    "erpesaServiceUrl":"ERPESASERVICEURL",
+    "mapUrl":"GOOGLE_MAPS_URL",
+    "mapApiKey":"GOOGLE_MAPS_API_KEY",
+    "PMList": {
+        "cronUrl":"VPPMCRONURL",
+        "runCompletedSitesCron":"COMPLETEDSITESCRON",
+        "runHcPolling":"VPHCPOLLING",
+        "vduReplacementPolling": "VDUREPLACEPOLLING",
+        "runOswPolling": "VPOSWPOLLING",
+        "ignoreBuyerCase":"VPPMIGNOREBUYERCASE",
+        "siteSyncVPPMServiceUrl":"VPPM_SITES_SYNC_URL",
+        "runMgrEmailCron":"VP_MGR_NOTIFYEMAIL_CRON",
+        "issoInviteLink":"VP_ISSO_INVITE_LINK",
+        "vpIssoUrl":"VP_ISSO_URL",
+        "pdfGeneratorCron":"VP_PDF_GENERATE_CRON",
+        "erpFreezeDate":"ERP_FREEZE_DATE",
+        "erpjob":"ERP_INITIALIZE",
+        "erpesajob":"ERPESA_INITIALIZE"
+    },
+    "opsTrackerService": {
+        "url" : "OPSTRACKERLISTURL",
+        "baseUrl": "OPSTRACKERBASEURL",
+        "recordurl" : "OPSTRACKERRECORDURL",
+        "uploadUrl" : "OPSTRACKER_UPLOAD_URL",
+        "getAttachmentsInfo":"OPSTRACKER_GET_ATTACHMENTS_LIST_URL",
+        "downloadAttachment": "OPSTRACKER_DOWNLAD_ATTACHMENT",
+        "contactUrl" : "OPSTRACKER_CONTACT_URL",
+        "workOrderUrl":"OPSTRACKER_WORKORDER_URL",
+        "workScopeUrl":"OPSTRACKER_WORKSCOPE_URL",
+        "siteHazardUrl":"OC_SITEHAZARD_URL",
+        "quoteUpdateUrl": "OPSTRACKERUPDATEURL",
+        "workOrderDefaults": "OPSTRACKER_WORKORDER_DEFAULTS",
+        "fuelDataFeedUrl":"FUEL_FEED_URL",
+        "path":"FILE_DOWNLOAD_PATH"
+    },
+    "app" : {
+        "authHeader" : "OPSTRACKERAUTHHEADER"
+    },
+    "oneNotificationEmail":{
+        "url" : "ONENOTIFICATIONURL",
+        "smsUrl" : "ONENOTIFICATIONSMSURL",
+        "token": "ONENOTIFICATION_AUTH_TOKEN"
+    },
+    "newrelicSpec": {
+        "license_key": "NEW_RELIC_LICENSE_KEY",
+        "process_name": "NEW_RELIC_VPPMService_SVC"
+    },
+    "liveStatusAPIRetryInterval": "LIVESTATUSAPIRETRYINTERVAL",
+    "migrationOpsAPIToIOP" : "MIGRATION_OPSAPI_TO_IOP",
+    "replaceOPSAPITOIOP" : "REPLACE_OPSAPI_TO_IOP",
+    "vendorManagementAPITOIOP": "VENDOR_MANAGEMENT_API_TO_IOP",
+    "sendOosEmailNA": "INVOICE_OOS_EMAIL_NA",
+    "sendOosEmailVendor": "INVOICE_OOS_EMAIL_VENDOR",
+    "redisConfiguration": {
+        "host": "REDIS_HOST",
+        "port": "REDIS_PORT",
+        "password": "REDIS_PASSWORD"
+    },
+    "rmuToIOPLinkUrl": "RMU_TO_IOP_LINK_URL",
+    "rmuRegistrationBaseUrl": "RMU_REGISTRATION_BASE_URL",
+    "rmuRegistrationEndPoint": "RMU_REGISTRATION_ENDPOINT"
+}

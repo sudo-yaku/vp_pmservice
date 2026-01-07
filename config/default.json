@@ -1,0 +1,123 @@
+{
+    "odbConfig": {
+        "host": "VPDB_HOST",
+        "port": "VPDB_PORT",
+        "dbName": "VPDB_NAME",
+        "user":"VPDB_USER",
+        "password":"VPDB_PASSWORD",
+        "poolMin" : 0,
+        "poolMax" : 10,
+        "poolIncrement" : 3,
+        "poolTimeout" : 300
+    },
+    "odbPSConfig": {
+        "host": "PSDB_HOST",
+        "port": "PSDB_PORT",
+        "dbName": "PSDB_SID",
+        "user":"PSDB_USER",
+        "password":"PSDB_PASSWORD",
+        "poolMin" : 0,
+        "poolMax" : 10,
+        "serviceName":"PSDB_SID",
+        "poolIncrement" : 3,
+        "poolTimeout" : 300
+    },
+    "opsTrackerService": {
+        "url" : "OPSTRACKERLISTURL",
+        "baseUrl": "OPSTRACKERBASEURL",
+        "recordurl" : "OPSTRACKERRECORDURL",
+        "uploadUrl" : "OPSTRACKER_UPLOAD_URL",
+        "getAttachmentsInfo":"OPSTRACKER_GET_ATTACHMENTS_LIST_URL",
+        "downloadAttachment": "OPSTRACKER_DOWNLAD_ATTACHMENT",
+        "contactUrl" : "OPSTRACKER_CONTACT_URL",
+        "workOrderUrl":"OPSTRACKER_WORKORDER_URL",
+        "workScopeUrl":"OPSTRACKER_WORKSCOPE_URL",
+        "siteHazardUrl":"OC_SITEHAZARD_URL",
+        "quoteUpdateUrl": "OPSTRACKERUPDATEURL",
+        "workOrderDefaults": "OPSTRACKER_WORKORDER_DEFAULTS",
+        "fuelDataFeedUrl":"FUEL_FEED_URL",
+        "path":"FILE_DOWNLOAD_PATH"
+    },
+    "syncFuelData":"SYNCFUELDATAPOLLING",
+    "genRunUrl":"GEN_RUN_URL",
+    "vendorCompanyUpdate":"VENDORCOMPANYUPDATE",
+    "syncOSWStatusCron": "SYNCOSWSTATUSCRON",
+    "enableLockUnlock":"ENABLE_LOCK_UNLOCK",
+    "iopServiceUrl": "IOPSERVICEURL",
+    "iopProjectServiceUrl": "IOPPROJECTSERVICEURL",
+    "vpuserServiceUrl": "VPUSERSERVICEURL",
+    "vpdbusers":"VPDB_USERS",
+    "notifyServiceUrl": "PUSH_NOTIFICATION_URL",
+    "ivrServiceUrl": "IVRSERVICEURL",
+    "erpServiceUrl":"ERPSERVICEURL",
+    "erpesaServiceUrl":"ERPESASERVICEURL",
+    "mapUrl":"GOOGLE_MAPS_URL",
+    "mapApiKey":"GOOGLE_MAPS_API_KEY",
+    "releaseVersion":"PI22Q3",
+    "transportOptions" : {
+         "host": "10.215.210.71",
+         "port": "25"
+    },
+    "woAuth" : "adminV3r!z0nAuth2020",
+    "fileUpload" : {
+      "path" : "/usr/apps/iop/apps/files/attachmentfiles",
+      "maxSize" : "5242880",
+      "limit" : "5"
+    },
+    "app" : {
+        "port" : 8018,
+        "authEnabled" : false,
+        "authHeader" : "OPSTRACKERAUTHHEADER",
+        "userRefreshInterval" : 900000,
+        "gcInterval" : 3600000,
+        "oracleRefreshInterval" : 900000
+    },
+    "PMList": {
+        "batchSize": 360,
+        "runCompletedSitesCron":"COMPLETEDSITESCRON",
+        "cronUrl":"VPPMCRONURL",
+	    "runCron":"VPPMRUNCRON",
+        "runHcPolling":"VPHCPOLLING",
+        "vduReplacementPolling": "VDUREPLACEPOLLING",
+        "runOswPolling": "VPOSWPOLLING",
+        "siteSyncVPPMServiceUrl":"VPPM_SITES_SYNC_URL",
+        "ignoreBuyerCase":"VPPMIGNOREBUYERCASE",
+        "runMgrEmailCron":"VP_MGR_NOTIFYEMAIL_CRON",
+        "issoInviteLink":"VP_ISSO_INVITE_LINK",
+        "erpjob":"ERP_INITIALIZE",
+        "erpesajob":"ERPESA_INITIALIZE",
+        "vpIssoUrl":"VP_ISSO_URL",
+        "erpFreezeDate":"ERP_FREEZE_DATE",
+        "pdfGeneratorCron":"VP_PDF_GENERATE_CRON",
+        "emailCronHour":23,
+        "emailCronMinute":0,
+        "pollPSCronHour":23,
+        "pollPSCronMinute":30
+    },  
+    "log": {
+        "filePath": "/usr/apps/iop/apps/logs/",
+        "level" : "debug"
+    },
+    "auth" : {
+        "secret" : "secret",
+        "ttl" : 3600
+    },
+    "devDistro":{
+        "emails":"VENDORPORTALDEVEMAILS@one.verizon.com",
+        "sms":"2027481805"
+    },
+     "newrelicSpec": {
+        "license_key": "NEW_RELIC_LICENSE_KEY",
+        "process_name": "NEW_RELIC_VPPMService_SVC"
+    },
+    "oneNotificationEmail":{
+        "url" : "ONENOTIFICATIONURL",
+        "smsUrl" : "ONENOTIFICATIONSMSURL",
+        "token": "ONENOTIFICATION_AUTH_TOKEN"
+    },
+    "replaceOPSAPITOIOP" : "REPLACE_OPSAPI_TO_IOP",
+    "vendorManagementAPITOIOP": "VENDOR_MANAGEMENT_API_TO_IOP",
+    "rmuToIOPLinkUrl": "RMU_TO_IOP_LINK_URL",
+    "rmuRegistrationBaseUrl": "RMU_REGISTRATION_BASE_URL",
+    "rmuRegistrationEndPoint": "RMU_REGISTRATION_ENDPOINT"
+}
